@@ -20,7 +20,10 @@
     <string name="update_none">آپ کے پاس سب سے نیا ورژن ہے</string>
     <string name="update_failed">معلوم نہیں ہو سکا۔ تھوڑی دیر بعد دوبارہ دیکھیں۔</string>
     <string name="update_new">نیا ورژن %1$s آ گیا ہے</string>
-    <string name="update_get">GitHub سے لینے کے لیے دبائیں</string>
+    <string name="update_get">اپ ڈیٹ دبائیں۔ براؤزر خبردار کرے تو Download anyway دبائیں۔ ڈاؤن لوڈ مکمل ہونے پر فائل کھولیں اور ایک بار پھر Update دبائیں۔</string>
+    <string name="update_do">اپ ڈیٹ کریں</string>
+    <string name="update_tap">اپ ڈیٹ کرنے کے لیے دبائیں</string>
+    <string name="update_channel">نئے ورژن</string>
     <string name="ask">اشتہار پھر بھی آ رہے ہیں؟ کہاں؟</string>
     <string name="apps_here">آپ کے فون میں ملیں</string>
     <string name="none_here">اس جگہ کی کوئی معلوم ایپ نہیں ملی۔ اوپر کے طریقے سے پھر بھی مدد مل سکتی ہے۔</string>
@@ -115,7 +118,7 @@
     <string name="site_allowed">جن سائٹس کو آپ نے اجازت دی</string>
     <string name="site_wrong">یہ سائٹ کا نام نہیں۔ ایسے لکھیں: example.com</string>
     <string name="site_free">%1$s بالغوں والی فہرست میں نہیں ہے۔ یہ سوئچ اسے بلاک نہیں کرتا۔</string>
-    <string name="privacy">ایپ آپ کے بارے میں کچھ جمع نہیں کرتی۔ دن میں ایک بار، جب آپ اسے کھولیں، یہ GitHub سے پوچھتی ہے کہ نیا ورژن آیا ہے یا نہیں۔</string>
+    <string name="privacy">ایپ آپ کے بارے میں کچھ جمع نہیں کرتی۔ یہ صرف GitHub سے پوچھتی ہے کہ نیا ورژن آیا ہے یا نہیں: جب آپ اسے کھولیں، اور اشتہار روکنے کے دوران دن میں دو بار۔</string>
     <plurals name="blocked">
         <item quantity="one">اشتہار یا نگرانی کی %d درخواست روکی گئی</item>
         <item quantity="other">اشتہار اور نگرانی کی %d درخواستیں روکی گئیں</item>

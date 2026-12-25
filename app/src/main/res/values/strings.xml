@@ -22,7 +22,10 @@
     <string name="update_none">You have the newest version</string>
     <string name="update_failed">Could not check. Try again in a while.</string>
     <string name="update_new">New version %1$s is ready</string>
-    <string name="update_get">Tap to get it from GitHub</string>
+    <string name="update_get">Press Update. If the browser warns, press Download anyway. When the download is finished, open the file and press Update once more.</string>
+    <string name="update_do">Update</string>
+    <string name="update_tap">Tap to update</string>
+    <string name="update_channel">New versions</string>
     <string name="ask">Still seeing ads? Where?</string>
     <string name="apps_here">Found on your phone</string>
     <string name="none_here">No known app found for this place. The steps above can still help.</string>
@@ -117,7 +120,7 @@
     <string name="site_allowed">Sites you let open</string>
     <string name="site_wrong">This is not a site name. Write it like this: example.com</string>
     <string name="site_free">%1$s is not on the 18+ list. The switch does not block it.</string>
-    <string name="privacy">The app collects nothing about you. Once a day, when you open it, it asks GitHub if there is a new version.</string>
+    <string name="privacy">The app collects nothing about you. It only asks GitHub if there is a new version: when you open it, and twice a day while ads are being stopped.</string>
     <plurals name="blocked">
         <item quantity="one">%d ad or tracking request stopped</item>
         <item quantity="other">%d ad and tracking requests stopped</item>

@@ -5,6 +5,8 @@ local.properties
 *.apk
 .idea/
 NOTES.md
+key/
+removephoneads.properties
 *.p12
 *.jks
 *.keystore

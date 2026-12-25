@@ -67,7 +67,7 @@
   "site_allowed": "Sites you let open",
   "site_wrong": "This is not a site name. Write it like this: example.com",
   "site_free": "%1$s is not on the 18+ list. The switch does not block it.",
-  "privacy": "The app collects nothing about you. Once a day, when you open it, it asks GitHub if there is a new version."
+  "privacy": "The app collects nothing about you. It only asks GitHub if there is a new version: when you open it, and twice a day while ads are being stopped."
  },
  "values-ur": {
   "open_settings": "اس کی سیٹنگ کھولیں",
@@ -137,7 +137,7 @@
   "site_allowed": "جن سائٹس کو آپ نے اجازت دی",
   "site_wrong": "یہ سائٹ کا نام نہیں۔ ایسے لکھیں: example.com",
   "site_free": "%1$s بالغوں والی فہرست میں نہیں ہے۔ یہ سوئچ اسے بلاک نہیں کرتا۔",
-  "privacy": "ایپ آپ کے بارے میں کچھ جمع نہیں کرتی۔ دن میں ایک بار، جب آپ اسے کھولیں، یہ GitHub سے پوچھتی ہے کہ نیا ورژن آیا ہے یا نہیں۔"
+  "privacy": "ایپ آپ کے بارے میں کچھ جمع نہیں کرتی۔ یہ صرف GitHub سے پوچھتی ہے کہ نیا ورژن آیا ہے یا نہیں: جب آپ اسے کھولیں، اور اشتہار روکنے کے دوران دن میں دو بار۔"
  },
  "values-hi": {
   "open_settings": "इसकी सेटिंग खोलें",
@@ -207,6 +207,6 @@
   "site_allowed": "जिन साइटों को आपने अनुमति दी",
   "site_wrong": "यह साइट का नाम नहीं है। ऐसे लिखें: example.com",
   "site_free": "%1$s वयस्क सूची में नहीं है। यह स्विच उसे ब्लॉक नहीं करता।",
-  "privacy": "ऐप आपके बारे में कुछ जमा नहीं करता। दिन में एक बार, जब आप इसे खोलें, यह GitHub से पूछता है कि नया वर्शन आया है या नहीं।"
+  "privacy": "ऐप आपके बारे में कुछ जमा नहीं करता। यह सिर्फ़ GitHub से पूछता है कि नया वर्शन आया है या नहीं: जब आप इसे खोलें, और विज्ञापन रोकने के दौरान दिन में दो बार।"
  }
 }

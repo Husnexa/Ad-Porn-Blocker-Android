@@ -21,6 +21,10 @@ class CatalogTest {
     @Test fun onlyHigherVersionsAreUpdates() {
         assertTrue(Update.isNewer("v0.10.0", "0.9.1"))
         assertTrue(Update.isNewer("1.0", "0.4.0"))
+        val releases = "https://github.com/Husnexa/Ad-Porn-Blocker-Android/releases"
+        assertEquals("v1.2.0", Update.tagIn("$releases/tag/v1.2.0"))
+        listOf(releases, "$releases/tag/nightly", "$releases/tag/v1/x", "https://example.com/releases/tag/v1", null).forEach { assertNull(Update.tagIn(it)) }
+        assertEquals("$releases/download/v1.2.0/AdPornBlocker-1.2.0.apk", Update.fileOf("v1.2.0"))
         listOf("v0.4.0", "0.4", "v0.3.9", "nightly", "", "v1.0-beta", null).forEach { assertFalse(Update.isNewer(it, "0.4.0")) }
     }
 

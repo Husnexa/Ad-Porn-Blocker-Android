@@ -4,6 +4,8 @@ import android.Manifest
 import android.app.AppOpsManager
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.content.res.ColorStateList
+import android.graphics.drawable.RippleDrawable
 import android.net.Uri
 import android.net.VpnService
 import android.os.Build
@@ -44,17 +46,18 @@ class MainActivity : Screen() {
         if (!isTaskRoot && intent.action == Intent.ACTION_MAIN && !intent.getBooleanExtra(START, false)) finish()
     }
 
-    // Once a day on opening; the button below checks at any time.
+    // On opening, at most once an hour; the button below checks at any time.
     override fun onResume() {
         super.onResume()
         FilterService.onChange = { render() }
+        FilterService.forgetUpdate(this)
         tick.run()
         if (intent.getBooleanExtra(START, false)) { intent.removeExtra(START); if (!FilterService.running) startFilter() }
         else if (FilterService.wanted(this) && !FilterService.running) FilterService.bringBack(this)
         // After an update the filter already runs, so "Stop ads" is not pressed again: ask once.
         if (FilterService.running && !starting && !prefs.getBoolean(PAGE_ASKED, false)) askForPage()
         val since = System.currentTimeMillis() - prefs.getLong(CHECKED, 0)
-        if (since !in 0..DAY) checkForUpdate(byUser = false)
+        if (since !in 0..HOUR) checkForUpdate(byUser = false)
     }
 
     override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); this.intent = intent }
@@ -71,12 +74,12 @@ class MainActivity : Screen() {
         if (byUser) { updateStatus = R.string.update_checking; render() }
         thread {
             val result = try {
-                val tag = Update.newestTag()
-                prefs.edit().putString(NEWEST, tag).putLong(CHECKED, System.currentTimeMillis()).apply()
+                Update.check(this)
+                prefs.edit().putLong(CHECKED, System.currentTimeMillis()).apply()
                 R.string.update_none
             } catch (e: Exception) {
-                // Try again in an hour, not every time the app is opened.
-                if (!byUser) prefs.edit().putLong(CHECKED, System.currentTimeMillis() - DAY + 60 * 60 * 1000L).apply()
+                // Not again every time the app is opened.
+                if (!byUser) prefs.edit().putLong(CHECKED, System.currentTimeMillis()).apply()
                 R.string.update_failed
             }
             runOnUiThread {
@@ -108,16 +111,11 @@ class MainActivity : Screen() {
                 addView(text(getString(R.string.made_by), 15f, R.color.muted))
             })
         })
-        val newest = prefs.getString(NEWEST, null)
-        val hasUpdate = Update.isNewer(newest, version)
-        if (hasUpdate) page.addView(column().apply {
-            background = pressable(box(R.color.button, R.color.button))
-            setPadding(dp(18), dp(14), dp(18), dp(14))
-            layoutParams = wide(16)
-            addView(text(getString(R.string.update_new, newest), 18f, R.color.on_button, bold = true))
-            addView(text(getString(R.string.update_get), 15f, R.color.on_button, top = 2))
-            setOnClickListener { open(Update.PAGE) }
-        })
+        val new = Update.ready(this)
+        if (new != null) {
+            page.addView(updateCard(new))
+            Update.tellOnce(this, new.tag) // Seen here, so no notification about it.
+        }
         page.addView(filterCard())
         page.addView(adultCard())
         if (FilterService.blocksAdult(this)) page.addView(button(R.string.site_open, top = 10, main = false) { startActivity(Intent(this, SitesActivity::class.java)) })
@@ -135,7 +133,7 @@ class MainActivity : Screen() {
 
         page.addView(themes())
         page.addView(button(R.string.share, top = 24, main = false) { share(found) })
-        if (!hasUpdate) page.addView(text(getString(updateStatus), 17f, R.color.accent, bold = true, top = 10).apply {
+        if (new == null) page.addView(text(getString(updateStatus), 17f, R.color.accent, bold = true, top = 10).apply {
             background = pressable(box())
             textAlignment = View.TEXT_ALIGNMENT_CENTER
             setPadding(dp(16), dp(15), dp(16), dp(15))
@@ -151,6 +149,22 @@ class MainActivity : Screen() {
             minHeight = dp(48)
             gravity = Gravity.CENTER_VERTICAL
             setOnClickListener { open("https://husnexa.pk") }
+        })
+    }
+
+    /** Above everything else, until the new version is installed. */
+    private fun updateCard(new: Update.Release) = column().apply {
+        background = box(R.color.button, R.color.button)
+        setPadding(dp(18), dp(16), dp(18), dp(18))
+        layoutParams = wide(16)
+        addView(text(getString(R.string.update_new, new.tag.removePrefix("v")), 20f, R.color.on_button, bold = true))
+        addView(text(getString(R.string.update_get), 15f, R.color.on_button, top = 4))
+        addView(text(getString(R.string.update_do), 17f, R.color.button, bold = true, top = 12).apply {
+            background = RippleDrawable(ColorStateList.valueOf(0x330A5FE8), box(R.color.on_button, R.color.on_button), null)
+            textAlignment = View.TEXT_ALIGNMENT_CENTER
+            minHeight = dp(50)
+            gravity = Gravity.CENTER
+            setOnClickListener { open(new.file) }
         })
     }
 
@@ -346,9 +360,8 @@ class MainActivity : Screen() {
         const val START = "start"
         private const val ASK_VPN = 1
         private const val CHECKED = "checked"
-        private const val NEWEST = "newest"
         private const val THEME = "theme"
         private const val PAGE_ASKED = "page_asked"
-        private const val DAY = 24 * 60 * 60 * 1000L
+        private const val HOUR = 60 * 60 * 1000L
     }
 }

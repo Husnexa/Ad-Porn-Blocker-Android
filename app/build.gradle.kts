@@ -5,7 +5,7 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 // The release key and its password lie outside the project, made by tools/make_key.ps1. Without them the build is for testing only.
-val release = Properties().apply { File(System.getProperty("user.home"), ".android/removephoneads.properties").takeIf { it.exists() }?.reader()?.use { load(it) } }
+val release = Properties().apply { rootProject.file("key/removephoneads.properties").takeIf { it.exists() }?.reader()?.use { load(it) } }
 if (release.isEmpty) logger.error("No release key found: this APK is for testing only and cannot update an installed release.")
 android {
     namespace = "pk.husnexa.removephoneads"
@@ -14,14 +14,14 @@ android {
         applicationId = "pk.husnexa.removephoneads"
         minSdk = 24
         targetSdk = 36
-        versionCode = 27
-        versionName = "0.9.16"
+        versionCode = 28
+        versionName = "0.9.17"
     }
     androidResources { noCompress += "bin" } // read straight from the file, not copied into memory
     dependenciesInfo { includeInApk = false } // a block only Google can read
     signingConfigs {
         if (!release.isEmpty) create("release") {
-            storeFile = file(release.getProperty("storeFile"))
+            storeFile = rootProject.file("key/removephoneads.p12")
             storePassword = release.getProperty("password")
             keyAlias = "release"
             keyPassword = release.getProperty("password")

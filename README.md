@@ -24,13 +24,14 @@ A drawing with a made-up game and advert, to show the idea.
 - **Says who blocked a site**: instead of only the browser's error, you see a page with the reason and what to do if it is a mistake.
 - **Leaves your apps alone**: it never removes or disables an app. If one does not work without its ads, switch the filter off for that app only.
 - **Shows where other ads come from**: lock screen, notifications, pop-ups or the phone maker's own apps, and which setting turns them off.
+- **Tells you about a new version** at the top of the main screen, with an **Update** button.
 - **Speaks English, Urdu and Hindi**, in a light or dark theme.
 
-<img src="docs/images/tour.gif" alt="A look around: the home screen before and after pressing Stop ads, then the pages for blocked sites, for apps that do not work, for keeping the filter running, and the theme" width="320">
+<img src="docs/images/tour.gif" alt="A look around: the home screen before and after pressing Stop ads, then the pages for blocked sites, for apps that do not work, for keeping the filter running, the theme, and the card about a new version" width="320">
 
 ## Install
 
-1. On your phone, download `AdPornBlocker-0.9.16.apk` from the [releases page](https://github.com/Husnexa/Ad-Porn-Blocker-Android/releases/latest).
+1. On your phone, download `AdPornBlocker-0.9.17.apk` from the [releases page](https://github.com/Husnexa/Ad-Porn-Blocker-Android/releases/latest).
 2. Open it. Android asks to allow installing from your browser or file manager, because the app does not come from the Play Store. Allow it and press **Install**.
 3. Open the app, press **Stop ads**, and press **OK** when Android asks about a VPN connection.
 4. The phone's page **Display over other apps** opens by itself. Switch on Ad & Porn Blocker there, once. It is only used for the page that says who blocked a site; without it you get a short message instead.
@@ -38,6 +39,8 @@ A drawing with a made-up game and advert, to show the idea.
 If that switch is grey, open **App info** of Ad & Porn Blocker in the phone's settings, press the three dots at the top, and choose **Allow restricted settings**.
 
 Phones by Xiaomi, Oppo, Vivo and others may stop the app in the background. The page **Keep ads stopped** shows the settings that prevent it.
+
+**Updates:** press **Update** on the card in the app, open the downloaded file and press **Update** once more. If the browser warns about the file, press **Download anyway**. You get one notification for each new version. Version 0.9.16 and older only show a short line in the app.
 
 ## What it cannot do
 
@@ -56,7 +59,7 @@ This version was tested on emulators with Android 7 and 15, earlier ones also wi
 
 - Apps ask a DNS server where to find an ad server. The app uses Android's VPN function to answer these questions **on your phone**: names on the block lists do not open, all others go to your network's own DNS server.
 - Your pages, messages and passwords do not pass through the app, only the names of the servers.
-- No account, no ads, no statistics. Once a day, when you open it, the app asks GitHub if there is a new version.
+- No account, no ads, no statistics. The app only asks GitHub if there is a new version: when you open it, and twice a day while the filter runs.
 
 ## Build it yourself
 

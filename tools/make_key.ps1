@@ -1,6 +1,6 @@
 # Makes the key every version of the app is signed with. Run it once. The password is made here, never shown, and kept in the .properties file beside the key.
 $ErrorActionPreference = 'Stop'
-$dir = Join-Path $env:USERPROFILE '.android'
+$dir = Join-Path (Split-Path $PSScriptRoot) 'key'
 $key = Join-Path $dir 'removephoneads.p12'
 $file = Join-Path $dir 'removephoneads.properties'
 if ((Test-Path $key) -or (Test-Path $file)) { Write-Host 'Key pehle se maujood hai. Kuch nahi badla.'; exit 1 }

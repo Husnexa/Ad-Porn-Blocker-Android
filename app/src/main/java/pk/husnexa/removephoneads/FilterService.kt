@@ -360,6 +360,8 @@ class FilterService : VpnService() {
         private const val CHANNEL = "filter"
         /** Apart from the lasting note, so that hiding that one does not hide "ads are back". */
         private const val WARNINGS = "warnings"
+        private const val UPDATES = "updates"
+        private const val UPDATE_NOTE = 3
         private const val ADDRESS = "10.111.222.1"
         private const val MTU = 4096
         private const val DNS = "10.111.222.2"
@@ -420,6 +422,22 @@ class FilterService : VpnService() {
         /** Says that ads are back, and why. */
         private fun warn(context: Context, why: Int) = context.getSystemService(NotificationManager::class.java)
             .notify(2, note(context, R.string.filter_off, why, warning = true).setAutoCancel(true).setOnlyAlertOnce(true).build())
+
+        /** Says once that a newer version is out. Touching it opens the app, where the button is at the top. */
+        fun tellUpdate(context: Context) {
+            val new = Update.ready(context) ?: return
+            val manager = context.getSystemService(NotificationManager::class.java)
+            if (!manager.areNotificationsEnabled() || !Update.tellOnce(context, new.tag)) return
+            val words = inLanguage(context)
+            val builder = if (Build.VERSION.SDK_INT >= 26) {
+                manager.createNotificationChannel(NotificationChannel(UPDATES, words.getString(R.string.update_channel), NotificationManager.IMPORTANCE_DEFAULT))
+                Notification.Builder(context, UPDATES)
+            } else @Suppress("DEPRECATION") Notification.Builder(context)
+            manager.notify(UPDATE_NOTE, builder.setSmallIcon(R.drawable.ic_shield).setContentTitle(words.getString(R.string.update_new, new.tag.removePrefix("v")))
+                .setContentText(words.getString(R.string.update_tap)).setContentIntent(openApp(context)).setAutoCancel(true).build())
+        }
+
+        fun forgetUpdate(context: Context) = context.getSystemService(NotificationManager::class.java).cancel(UPDATE_NOTE)
 
         /** True if the filter should run but the phone stopped it. Not right after a restart or an update: then it is still on its way. */
         fun wasStopped(context: Context): Boolean {
