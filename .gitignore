@@ -1,0 +1,12 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+*.apk
+.idea/
+NOTES.md
+*.p12
+*.jks
+*.keystore
+design/*
+!design/logo.svg
