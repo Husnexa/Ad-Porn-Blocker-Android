@@ -79,6 +79,8 @@ Without the release key the file is signed with a test key and cannot update an 
 
 Questions, problems or ideas: email **[support@husnexa.pk](mailto:support@husnexa.pk)** or [open an issue](https://github.com/Husnexa/Ad-Porn-Blocker-Android/issues).
 
+Website: **[husnexa.pk/apps/ad-porn-blocker-android](https://husnexa.pk/apps/ad-porn-blocker-android/)**
+
 ## Licence
 
 [MIT](LICENSE). The block lists come from other projects, see [THIRD-PARTY.md](THIRD-PARTY.md).
