@@ -1,0 +1,146 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Written by tools/make_resources.py. The app can only see the apps named here. -->
+    <!-- To ask GitHub whether a newer version is out, and to pass name lookups on to the network's own DNS server. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Android 11 and lower: needed to be told which real network is in use. Changes no setting. -->
+    <uses-permission
+        android:name="android.permission.CHANGE_NETWORK_STATE"
+        android:maxSdkVersion="30" />
+    <!-- Keeps the filter running, shows that it is on, and starts it again after a restart. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <queries>
+        <!-- Apps with an icon, for the "An app is not working?" list. -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <package android:name="com.aura.oobe.motorola" />
+        <package android:name="com.aura.oobe.samsung" />
+        <package android:name="com.aura.oobe.samsung.gl" />
+        <package android:name="com.dti.motorola" />
+        <package android:name="com.dti.samsung" />
+        <package android:name="com.facebook.appmanager" />
+        <package android:name="com.facebook.system" />
+        <package android:name="com.facemoji.lite.transsion" />
+        <package android:name="com.glance.internet" />
+        <package android:name="com.heytap.browser" />
+        <package android:name="com.heytap.market" />
+        <package android:name="com.heytap.pictorial" />
+        <package android:name="com.hihonor.magazine" />
+        <package android:name="com.huawei.magazine" />
+        <package android:name="com.infinix.xshare" />
+        <package android:name="com.ironsource.appcloud.oobe" />
+        <package android:name="com.ironsource.appcloud.oobe.huawei" />
+        <package android:name="com.mfashiongallery.emag" />
+        <package android:name="com.mi.android.globalminusscreen" />
+        <package android:name="com.mi.globalbrowser" />
+        <package android:name="com.mi.globalminusscreen" />
+        <package android:name="com.miui.analytics" />
+        <package android:name="com.miui.android.fashiongallery" />
+        <package android:name="com.miui.hybrid" />
+        <package android:name="com.miui.msa.global" />
+        <package android:name="com.miui.player" />
+        <package android:name="com.miui.systemAdSolution" />
+        <package android:name="com.miui.videoplayer" />
+        <package android:name="com.nearme.browser" />
+        <package android:name="com.nearme.instant.platform" />
+        <package android:name="com.nearme.statistics.rom" />
+        <package android:name="com.oplus.commercial" />
+        <package android:name="com.opos.ads" />
+        <package android:name="com.oppo.instant.local.service" />
+        <package android:name="com.oppo.market" />
+        <package android:name="com.samsung.android.app.omcagent" />
+        <package android:name="com.samsung.android.app.spage" />
+        <package android:name="com.samsung.android.mapsagent" />
+        <package android:name="com.samsung.android.rubin.app" />
+        <package android:name="com.samsung.preloadapp" />
+        <package android:name="com.sec.android.app.samsungapps" />
+        <package android:name="com.transsion.XOSLauncher" />
+        <package android:name="com.transsion.filemanagerx" />
+        <package android:name="com.transsion.hilauncher" />
+        <package android:name="com.transsion.magazineservice.hios" />
+        <package android:name="com.transsion.magazineservice.xos" />
+        <package android:name="com.transsion.magicshow" />
+        <package android:name="com.transsion.phoenix" />
+        <package android:name="com.transsion.phonemaster" />
+        <package android:name="com.transsnet.moreplus" />
+        <package android:name="com.transsnet.store" />
+        <package android:name="com.vivo.appstore" />
+        <package android:name="com.vivo.browser" />
+        <package android:name="com.vivo.hiboard" />
+        <package android:name="com.vivo.magazine" />
+        <package android:name="com.xiaomi.mipicks" />
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_rules"
+        android:icon="@mipmap/icon"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/App">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".PlaceActivity"
+            android:exported="false" />
+        <activity
+            android:name=".AppsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ServersActivity"
+            android:exported="false" />
+        <activity
+            android:name=".SitesActivity"
+            android:exported="false" />
+        <activity
+            android:name=".KeepActivity"
+            android:exported="false" />
+        <!-- Android allows systemExempted for the active VPN app; lint only knows the alarm permissions. -->
+        <service
+            android:name=".FilterService"
+            android:exported="false"
+            android:foregroundServiceType="systemExempted"
+            android:permission="android.permission.BIND_VPN_SERVICE"
+            tools:ignore="ForegroundServicePermission">
+            <intent-filter>
+                <action android:name="android.net.VpnService" />
+            </intent-filter>
+        </service>
+        <service
+            android:name=".FilterTile"
+            android:exported="true"
+            android:icon="@drawable/ic_shield"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+        <service
+            android:name=".CheckJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+        <receiver
+            android:name=".BootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

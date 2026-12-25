@@ -1,0 +1,284 @@
+package pk.husnexa.removephoneads
+
+import android.Manifest
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
+import android.net.VpnService
+import android.os.Build
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.provider.Settings
+import android.view.Gravity
+import android.view.View
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.Switch
+import android.widget.TextView
+import android.widget.Toast
+import kotlin.concurrent.thread
+
+/** Home: one button that stops ads inside apps, then help for the ads it cannot reach. */
+class MainActivity : Screen() {
+
+    private val version by lazy { packageManager.getPackageInfo(packageName, 0).versionName ?: "0" }
+    private var updateStatus = R.string.update_check
+    private var checking = false
+    private var count: TextView? = null
+    private val clock = Handler(Looper.getMainLooper())
+    private val tick = object : Runnable {
+        override fun run() { showCount(); clock.postDelayed(this, 1000) }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        // Android gives an old request again when it rebuilds the screen: the filter must not start by itself then.
+        if (savedInstanceState != null) intent.removeExtra(START)
+        // Opened again over a screen of this app (some phones and installers do that): show what was open, not a second home screen.
+        if (!isTaskRoot && intent.action == Intent.ACTION_MAIN && !intent.getBooleanExtra(START, false)) finish()
+    }
+
+    // Once a day on opening; the button below checks at any time.
+    override fun onResume() {
+        super.onResume()
+        FilterService.onChange = { render() }
+        tick.run()
+        if (intent.getBooleanExtra(START, false)) { intent.removeExtra(START); if (!FilterService.running) startFilter() }
+        else if (FilterService.wanted(this) && !FilterService.running) FilterService.bringBack(this)
+        val since = System.currentTimeMillis() - prefs.getLong(CHECKED, 0)
+        if (since !in 0..DAY) checkForUpdate(byUser = false)
+    }
+
+    override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); this.intent = intent }
+
+    override fun onPause() {
+        FilterService.onChange = null
+        clock.removeCallbacks(tick)
+        super.onPause()
+    }
+
+    private fun checkForUpdate(byUser: Boolean) {
+        if (checking) return
+        checking = true
+        if (byUser) { updateStatus = R.string.update_checking; render() }
+        thread {
+            val result = try {
+                val tag = Update.newestTag()
+                prefs.edit().putString(NEWEST, tag).putLong(CHECKED, System.currentTimeMillis()).apply()
+                R.string.update_none
+            } catch (e: Exception) {
+                // Try again in an hour, not every time the app is opened.
+                if (!byUser) prefs.edit().putLong(CHECKED, System.currentTimeMillis() - DAY + 60 * 60 * 1000L).apply()
+                R.string.update_failed
+            }
+            runOnUiThread {
+                checking = false
+                if (byUser) updateStatus = result
+                if (!isDestroyed) render()
+            }
+        }
+    }
+
+    private fun open(address: String) = try {
+        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(address)))
+    } catch (e: ActivityNotFoundException) {
+        updateStatus = R.string.update_failed
+        render()
+    }
+
+    override fun fill(page: LinearLayout, found: List<Found>) {
+        val active = found.count { it.enabled }
+
+        page.addView(languages())
+        page.addView(LinearLayout(this).apply {
+            gravity = Gravity.CENTER_VERTICAL
+            layoutParams = wide(4)
+            addView(ImageView(context).apply { setImageResource(R.drawable.logo) }, LinearLayout.LayoutParams(dp(60), dp(60)))
+            addView(column().apply {
+                layoutParams = LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(12) }
+                addView(text(getString(R.string.app_name), 25f, bold = true))
+                addView(text(getString(R.string.made_by), 15f, R.color.muted))
+            })
+        })
+        val newest = prefs.getString(NEWEST, null)
+        val hasUpdate = Update.isNewer(newest, version)
+        if (hasUpdate) page.addView(column().apply {
+            background = pressable(box(R.color.button, R.color.button))
+            setPadding(dp(18), dp(14), dp(18), dp(14))
+            layoutParams = wide(16)
+            addView(text(getString(R.string.update_new, newest), 18f, R.color.on_button, bold = true))
+            addView(text(getString(R.string.update_get), 15f, R.color.on_button, top = 2))
+            setOnClickListener { open(Update.PAGE) }
+        })
+        page.addView(filterCard())
+        page.addView(adultCard())
+        if (FilterService.blocksAdult(this)) page.addView(button(R.string.site_open, top = 10, main = false) { startActivity(Intent(this, SitesActivity::class.java)) })
+        page.addView(button(R.string.apps_open, top = 10, main = false) { startActivity(Intent(this, AppsActivity::class.java)) })
+        page.addView(button(R.string.keep_title, top = 10, main = false) { openKeep() })
+
+        page.addView(text(getString(R.string.ask), 21f, bold = true, top = 26))
+        page.addView(
+            text(
+                if (active == 0) getString(R.string.none_found) else resources.getQuantityString(R.plurals.found, active, active),
+                15f, R.color.muted, top = 4,
+            )
+        )
+        Place.entries.forEach { p -> page.addView(row(p, found.count { it.enabled && it.item.reason in p.reasons })) }
+
+        page.addView(text(getString(R.string.share), 17f, R.color.on_button, bold = true, top = 24).apply {
+            background = pressable(box(R.color.button, R.color.button))
+            textAlignment = View.TEXT_ALIGNMENT_CENTER
+            setPadding(dp(16), dp(15), dp(16), dp(15))
+            setOnClickListener { share(found) }
+        })
+        if (!hasUpdate) page.addView(text(getString(updateStatus), 17f, R.color.accent, bold = true, top = 10).apply {
+            background = pressable(box())
+            textAlignment = View.TEXT_ALIGNMENT_CENTER
+            setPadding(dp(16), dp(15), dp(16), dp(15))
+            tag = "update"
+            setOnClickListener { checkForUpdate(byUser = true) }
+        })
+        page.addView(text(getString(R.string.scope), 14f, R.color.muted, top = 20))
+        page.addView(text(getString(R.string.limits, Catalog.items.size), 14f, R.color.muted, top = 10))
+        page.addView(text(getString(R.string.privacy), 14f, R.color.muted, top = 10))
+        page.addView(text(getString(R.string.version, version), 14f, R.color.muted, top = 10))
+        page.addView(text(getString(R.string.made_by), 15f, R.color.accent, bold = true).apply {
+            tag = "site"
+            minHeight = dp(48)
+            gravity = Gravity.CENTER_VERTICAL
+            setOnClickListener { open("https://husnexa.pk") }
+        })
+    }
+
+    private fun openKeep() = startActivity(Intent(this, KeepActivity::class.java))
+
+    private fun filterCard() = column().apply {
+        val on = FilterService.running
+        val works = on && !FilterService.privateDns
+        background = box(line = if (works) R.color.good else R.color.accent)
+        setPadding(dp(18), dp(18), dp(18), dp(18))
+        layoutParams = wide(16)
+        addView(text(getString(if (works) R.string.filter_on else R.string.filter_off), 24f, if (works) R.color.good else R.color.ink, bold = true))
+        count = if (works) text("", 16f, R.color.muted, top = 6).also { addView(it) } else null
+        showCount()
+        if (!on && FilterService.taken(context)) addView(text(getString(R.string.vpn_taken), 16f, R.color.warn, top = 6))
+        if (on && FilterService.lockdown(context)) {
+            addView(text(getString(R.string.lockdown), 15f, R.color.warn, top = 10))
+            addView(button(R.string.always_open, top = 8, main = false) { openSettings(Settings.ACTION_VPN_SETTINGS) })
+        }
+        if (FilterService.stoppedBefore(context)) {
+            addView(text(getString(R.string.stopped_help), 15f, R.color.warn, top = 10))
+            addView(button(R.string.stopped_open, top = 8, main = false) { FilterService.forgetStopped(context); openKeep() })
+        }
+        if (!on) addView(text(getString(R.string.filter_what), 16f, R.color.muted, top = 6))
+        if (on && FilterService.privateDns) {
+            addView(text(getString(R.string.private_dns), 15f, R.color.warn, top = 10))
+            addView(button(R.string.go_settings, top = 8, main = false) { openSettings(Settings.ACTION_WIRELESS_SETTINGS) })
+        }
+        addView(button(if (on) R.string.filter_stop else R.string.filter_start, top = 14, main = !on) { if (on) FilterService.stop(context) else startFilter() }.apply { tag = "filter" })
+        if (!on) addView(text(getString(R.string.filter_vpn), 14f, R.color.muted, top = 10))
+    }
+
+    private fun adultCard() = LinearLayout(this).apply {
+        gravity = Gravity.CENTER_VERTICAL
+        background = pressable(box())
+        setPadding(dp(16), dp(14), dp(16), dp(14))
+        layoutParams = wide(10)
+        addView(column().apply {
+            layoutParams = LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = dp(10) }
+            addView(text(getString(R.string.adult), 17f, bold = true))
+            addView(text(getString(R.string.adult_text), 14f, R.color.muted, top = 2))
+        })
+        val toggle = Switch(context).apply {
+            isChecked = FilterService.blocksAdult(context)
+            contentDescription = getString(R.string.adult)
+            setOnCheckedChangeListener { _, on ->
+                FilterService.setBlocksAdult(context, on)
+                if (FilterService.running) FilterService.start(context) else if (on) startFilter()
+                render()
+            }
+        }
+        addView(toggle)
+        setOnClickListener { toggle.toggle() }
+    }
+
+    private fun showCount() {
+        val n = FilterService.blocked.get()
+        count?.text = resources.getQuantityString(R.plurals.blocked, n, n)
+    }
+
+    /** Android asks the user once; after that this returns at once. */
+    private fun startFilter() {
+        val ask = VpnService.prepare(this)
+        if (ask != null) try {
+            startActivityForResult(ask, ASK_VPN)
+        } catch (e: ActivityNotFoundException) {
+            Toast.makeText(this, R.string.filter_refused, Toast.LENGTH_LONG).show()
+        } else onActivityResult(ASK_VPN, RESULT_OK, null)
+    }
+
+    override fun onActivityResult(request: Int, result: Int, data: Intent?) {
+        if (request != ASK_VPN) return
+        if (result != RESULT_OK) return Toast.makeText(this, R.string.filter_refused, Toast.LENGTH_LONG).show()
+        FilterService.start(this)
+        // Only for the small "ads are being stopped" note; the filter works without it.
+        if (Build.VERSION.SDK_INT >= 33) requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 2)
+    }
+
+    private fun row(p: Place, count: Int) = LinearLayout(this).apply {
+        gravity = Gravity.CENTER_VERTICAL
+        background = pressable(box())
+        setPadding(dp(16), dp(14), dp(16), dp(14))
+        layoutParams = wide(10)
+        addView(ImageView(context).apply { setImageResource(iconOf(p)) }, LinearLayout.LayoutParams(dp(28), dp(28)))
+        addView(column().apply {
+            layoutParams = LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(14); marginEnd = dp(10) }
+            addView(text(getString(titleOf(p)), 17f, bold = true))
+            addView(text(getString(hintOf(p)), 14f, R.color.muted, top = 2))
+        })
+        if (count > 0) addView(text("$count", 18f, R.color.accent, bold = true).apply { layoutParams = LinearLayout.LayoutParams(-2, -2) })
+        setOnClickListener { startActivity(Intent(context, PlaceActivity::class.java).putExtra(PLACE, p.ordinal)) }
+    }
+
+    private fun languages() = LinearLayout(this).apply {
+        layoutDirection = View.LAYOUT_DIRECTION_LTR
+        @Suppress("DEPRECATION")
+        val current = resources.configuration.locale.language.takeIf { it == "ur" || it == "hi" } ?: "en"
+        listOf("en" to "English", "ur" to "اردو", "hi" to "हिन्दी").forEach { (tag, name) ->
+            addView(text(name, 16f, if (tag == current) R.color.accent else R.color.muted, bold = tag == current).apply {
+                layoutParams = LinearLayout.LayoutParams(-2, -2)
+                gravity = Gravity.CENTER_VERTICAL
+                setPadding(0, dp(8), dp(24), dp(8))
+                minHeight = dp(48)
+                isSelected = tag == current
+                setOnClickListener {
+                    prefs.edit().putString(LANG, tag).apply()
+                    recreate()
+                }
+            })
+        }
+    }
+
+    /** The user picks where the report goes. It holds the phone model and the apps found, nothing personal. */
+    private fun share(found: List<Found>) {
+        val report = buildString {
+            appendLine("${getString(R.string.app_name)} $version")
+            appendLine("${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE}, ${Build.DISPLAY}")
+            appendLine("Family: $family")
+            appendLine("Filter: ${if (FilterService.running) "on" else "off"}, stopped ${FilterService.blocked.get()}, private DNS ${FilterService.privateDns}, stopped by the phone ${FilterService.stoppedBefore(this@MainActivity)}")
+            found.forEach { appendLine("${if (it.enabled) "ON " else "OFF"} ${it.item.pkg} (${it.item.reason})") }
+            if (found.isEmpty()) appendLine("Nothing found")
+        }
+        startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, report), null))
+    }
+
+    companion object {
+        /** Sent by the button in the top panel: switch the filter on. */
+        const val START = "start"
+        private const val ASK_VPN = 1
+        private const val CHECKED = "checked"
+        private const val NEWEST = "newest"
+        private const val DAY = 24 * 60 * 60 * 1000L
+    }
+}
