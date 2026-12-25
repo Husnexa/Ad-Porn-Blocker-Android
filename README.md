@@ -31,7 +31,7 @@ A drawing with a made-up game and advert, to show the idea.
 
 ## Install
 
-1. On your phone, download `AdPornBlocker-0.9.17.apk` from the [releases page](https://github.com/Husnexa/Ad-Porn-Blocker-Android/releases/latest).
+1. On your phone, download `AdPornBlocker-0.9.18.apk` from the [releases page](https://github.com/Husnexa/Ad-Porn-Blocker-Android/releases/latest).
 2. Open it. Android asks to allow installing from your browser or file manager, because the app does not come from the Play Store. Allow it and press **Install**.
 3. Open the app, press **Stop ads**, and press **OK** when Android asks about a VPN connection.
 4. The phone's page **Display over other apps** opens by itself. Switch on Ad & Porn Blocker there, once. It is only used for the page that says who blocked a site; without it you get a short message instead.
@@ -40,7 +40,7 @@ If that switch is grey, open **App info** of Ad & Porn Blocker in the phone's se
 
 Phones by Xiaomi, Oppo, Vivo and others may stop the app in the background. The page **Keep ads stopped** shows the settings that prevent it.
 
-**Updates:** press **Update** on the card in the app, open the downloaded file and press **Update** once more. If the browser warns about the file, press **Download anyway**. You get one notification for each new version. Version 0.9.16 and older only show a short line in the app.
+**Updates:** press **Update** on the card in the app. The app downloads the new version itself, then the phone asks you to confirm. The first time, the phone also wants you to allow installs from this app. You get one notification for each new version. In version 0.9.17 and older, the update opens in the browser.
 
 ## What it cannot do
 
@@ -53,7 +53,7 @@ Phones by Xiaomi, Oppo, Vivo and others may stop the app in the background. The 
 
 The page about blocked sites can also appear when an ordinary site contains a piece of an adult site. Press **Close** to go on.
 
-This version was tested on emulators with Android 7 and 15, earlier ones also with Android 9, 11 and 13, and an earlier version was used on one real Xiaomi phone. If something does not work on your phone, please [open an issue](https://github.com/Husnexa/Ad-Porn-Blocker-Android/issues) with the phone model and Android version.
+This version was tested on emulators with Android 7, 11 and 15, earlier ones also with Android 9 and 13, and an earlier version was used on one real Xiaomi phone. If something does not work on your phone, please [open an issue](https://github.com/Husnexa/Ad-Porn-Blocker-Android/issues) with the phone model and Android version.
 
 ## How it works, and your privacy
 

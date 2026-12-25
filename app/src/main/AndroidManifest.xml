@@ -16,6 +16,8 @@
     <!-- Only for the page that says who blocked an adult site. The user allows it in Settings or leaves it. -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Only for updates of this app. Android asks the user every time. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <queries>
         <!-- Apps with an icon, for the "An app is not working?" list. -->
@@ -86,6 +88,7 @@
         android:dataExtractionRules="@xml/data_rules"
         android:icon="@mipmap/icon"
         android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network"
         android:supportsRtl="true"
         android:theme="@style/App">
         <activity
@@ -111,6 +114,11 @@
         <activity
             android:name=".KeepActivity"
             android:exported="false" />
+        <provider
+            android:name=".UpdateFile"
+            android:authorities="${applicationId}.update"
+            android:exported="false"
+            android:grantUriPermissions="true" />
         <!-- Android allows systemExempted for the active VPN app; lint only knows the alarm permissions. -->
         <service
             android:name=".FilterService"

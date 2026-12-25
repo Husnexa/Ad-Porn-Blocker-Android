@@ -9,7 +9,10 @@ import android.net.VpnService
 class BootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != Intent.ACTION_BOOT_COMPLETED && intent.action != Intent.ACTION_MY_PACKAGE_REPLACED) return
-        if (intent.action == Intent.ACTION_MY_PACKAGE_REPLACED) FilterService.forgetUpdate(context)
+        if (intent.action == Intent.ACTION_MY_PACKAGE_REPLACED) {
+            FilterService.forgetUpdate(context)
+            Update.forget(context)
+        }
         if (!FilterService.wanted(context) || FilterService.running) return
         if (FilterService.otherVpn(context)) FilterService.giveWay(context)
         else if (VpnService.prepare(context) == null) FilterService.start(context)

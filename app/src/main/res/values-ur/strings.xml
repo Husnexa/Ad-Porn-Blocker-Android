@@ -20,7 +20,9 @@
     <string name="update_none">آپ کے پاس سب سے نیا ورژن ہے</string>
     <string name="update_failed">معلوم نہیں ہو سکا۔ تھوڑی دیر بعد دوبارہ دیکھیں۔</string>
     <string name="update_new">نیا ورژن %1$s آ گیا ہے</string>
-    <string name="update_get">اپ ڈیٹ دبائیں۔ براؤزر خبردار کرے تو Download anyway دبائیں۔ ڈاؤن لوڈ مکمل ہونے پر فائل کھولیں اور ایک بار پھر Update دبائیں۔</string>
+    <string name="update_get">نیچے والا بٹن دبائیں، پھر فون پوچھے تو اجازت دے دیں۔ پہلی بار فون اس ایپ سے انسٹال کرنے کی اجازت بھی مانگتا ہے۔</string>
+    <string name="update_loading">ڈاؤن لوڈ ہو رہا ہے… %1$d%%</string>
+    <string name="update_bad">ڈاؤن لوڈ نہیں ہو سکا۔ انٹرنیٹ دیکھیں اور دوبارہ دبائیں۔</string>
     <string name="update_do">اپ ڈیٹ کریں</string>
     <string name="update_tap">اپ ڈیٹ کرنے کے لیے دبائیں</string>
     <string name="update_channel">نئے ورژن</string>

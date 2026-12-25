@@ -22,7 +22,9 @@
     <string name="update_none">You have the newest version</string>
     <string name="update_failed">Could not check. Try again in a while.</string>
     <string name="update_new">New version %1$s is ready</string>
-    <string name="update_get">Press Update. If the browser warns, press Download anyway. When the download is finished, open the file and press Update once more.</string>
+    <string name="update_get">Press Update, then say yes when the phone asks. The first time, the phone also wants you to allow installs from this app.</string>
+    <string name="update_loading">Downloading… %1$d%%</string>
+    <string name="update_bad">The download did not work. Check the internet and press Update again.</string>
     <string name="update_do">Update</string>
     <string name="update_tap">Tap to update</string>
     <string name="update_channel">New versions</string>

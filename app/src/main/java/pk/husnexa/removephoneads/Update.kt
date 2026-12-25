@@ -1,9 +1,11 @@
 package pk.husnexa.removephoneads
 
 import android.content.Context
+import java.io.File
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
+import kotlin.concurrent.thread
 
 /** Asks GitHub for the newest release. Sends nothing about the phone or the user. */
 object Update {
@@ -29,6 +31,64 @@ object Update {
         val tag = prefs(context).getString(NEWEST, null)
         val current = context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: return null
         return if (tag != null && isNewer(tag, current)) Release(tag, prefs(context).getString(FILE, null) ?: PAGE) else null
+    }
+
+    /** How much of the update is here, or null when nothing is being downloaded. */
+    @Volatile var percent: Int? = null
+        private set
+    /** Called from the download with true when the file is complete, false when it failed, null for progress. */
+    @Volatile var onDownload: ((Boolean?) -> Unit)? = null
+
+    fun apk(context: Context) = File(context.cacheDir, "update/update.apk")
+
+    /** The file on the phone is a newer version of this very app. */
+    fun downloaded(context: Context, release: Release): Boolean {
+        val found = context.packageManager.getPackageArchiveInfo(apk(context).path, 0) ?: return false
+        return found.packageName == context.packageName && found.versionName == release.tag.removePrefix("v")
+    }
+
+    fun download(context: Context, release: Release) {
+        if (percent != null) return
+        percent = 0
+        val app = context.applicationContext
+        thread {
+            val good = try { fetch(release.file, apk(app)); downloaded(app, release) } catch (e: IOException) { false }
+            if (!good) forget(app)
+            percent = null
+            onDownload?.invoke(good)
+        }
+    }
+
+    fun forget(context: Context) { apk(context).parentFile?.deleteRecursively() }
+
+    @Throws(IOException::class)
+    private fun fetch(address: String, to: File) {
+        to.parentFile?.mkdirs()
+        val c = URL(address).openConnection() as HttpURLConnection
+        try {
+            c.connectTimeout = 15000
+            c.readTimeout = 15000
+            c.setRequestProperty("User-Agent", "AdPornBlocker")
+            if (c.responseCode != 200) throw IOException("HTTP ${c.responseCode}")
+            val size = c.getHeaderField("Content-Length")?.toLongOrNull() ?: 0
+            var got = 0L
+            c.inputStream.use { from ->
+                to.outputStream().use { out ->
+                    val part = ByteArray(64 * 1024)
+                    while (true) {
+                        val n = from.read(part)
+                        if (n < 0) break
+                        out.write(part, 0, n)
+                        got += n
+                        val now = if (size > 0) (got * 100 / size).toInt().coerceAtMost(100) else 0
+                        if (now != percent) { percent = now; onDownload?.invoke(null) }
+                    }
+                }
+            }
+            if (size > 0 && got != size) throw IOException("$got of $size")
+        } finally {
+            c.disconnect()
+        }
     }
 
     /** True once for each version, so that one release makes one notification. */

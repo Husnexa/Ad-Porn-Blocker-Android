@@ -31,7 +31,7 @@ T = {
  "विज्ञापन का %d संभावित स्रोत मिला","विज्ञापन के %d संभावित स्रोत मिले"),
 }
 # Places people see ads, and the steps for each phone family. '|' separates steps.
-MORE = {'values': {'back': 'Back', 'version': 'Version %1$s', 'update_check': 'Check for updates', 'update_checking': 'Checking…', 'update_none': 'You have the newest version', 'update_failed': 'Could not check. Try again in a while.', 'update_new': 'New version %1$s is ready', 'update_get': 'Press Update. If the browser warns, press Download anyway. When the download is finished, open the file and press Update once more.', 'update_do': 'Update', 'update_tap': 'Tap to update', 'update_channel': 'New versions', 'ask': 'Where do you see ads?',
+MORE = {'values': {'back': 'Back', 'version': 'Version %1$s', 'update_check': 'Check for updates', 'update_checking': 'Checking…', 'update_none': 'You have the newest version', 'update_failed': 'Could not check. Try again in a while.', 'update_new': 'New version %1$s is ready', 'update_get': 'Press Update, then say yes when the phone asks. The first time, the phone also wants you to allow installs from this app.', 'update_loading': 'Downloading… %1$d%%', 'update_bad': 'The download did not work. Check the internet and press Update again.', 'update_do': 'Update', 'update_tap': 'Tap to update', 'update_channel': 'New versions', 'ask': 'Where do you see ads?',
             'apps_here': 'Found on your phone',
             'none_here': 'No known app found for this place. The steps above can still help.',
             'steps': 'How to switch it off',
@@ -65,7 +65,7 @@ MORE = {'values': {'back': 'Back', 'version': 'Version %1$s', 'update_check': 'C
             'st_own_apps_samsung': 'Open Settings, then "Privacy".|Open "Customization Service".|Switch off customised ads.',
             'st_popup_any': 'Open Settings, then Apps.|Open "Special access", then "Display over other apps". On Samsung: "Appear on top".|Switch it off for any app you do not know.|If the ads stay, switch it off for the apps you installed just before they began.',
             'st_install_any': 'Open Settings, then Apps.|Open an app from the list below.|Open "Notifications" and switch them off.|If there is "Install unknown apps", switch it off too.'},
- 'values-ur': {'back': 'واپس', 'version': 'ورژن %1$s', 'update_check': 'نیا ورژن دیکھیں', 'update_checking': 'دیکھ رہے ہیں…', 'update_none': 'آپ کے پاس سب سے نیا ورژن ہے', 'update_failed': 'معلوم نہیں ہو سکا۔ تھوڑی دیر بعد دوبارہ دیکھیں۔', 'update_new': 'نیا ورژن %1$s آ گیا ہے', 'update_get': 'اپ ڈیٹ دبائیں۔ براؤزر خبردار کرے تو Download anyway دبائیں۔ ڈاؤن لوڈ مکمل ہونے پر فائل کھولیں اور ایک بار پھر Update دبائیں۔', 'update_do': 'اپ ڈیٹ کریں', 'update_tap': 'اپ ڈیٹ کرنے کے لیے دبائیں', 'update_channel': 'نئے ورژن', 'ask': 'اشتہار کہاں نظر آتے ہیں؟',
+ 'values-ur': {'back': 'واپس', 'version': 'ورژن %1$s', 'update_check': 'نیا ورژن دیکھیں', 'update_checking': 'دیکھ رہے ہیں…', 'update_none': 'آپ کے پاس سب سے نیا ورژن ہے', 'update_failed': 'معلوم نہیں ہو سکا۔ تھوڑی دیر بعد دوبارہ دیکھیں۔', 'update_new': 'نیا ورژن %1$s آ گیا ہے', 'update_get': 'نیچے والا بٹن دبائیں، پھر فون پوچھے تو اجازت دے دیں۔ پہلی بار فون اس ایپ سے انسٹال کرنے کی اجازت بھی مانگتا ہے۔', 'update_loading': 'ڈاؤن لوڈ ہو رہا ہے… %1$d%%', 'update_bad': 'ڈاؤن لوڈ نہیں ہو سکا۔ انٹرنیٹ دیکھیں اور دوبارہ دبائیں۔', 'update_do': 'اپ ڈیٹ کریں', 'update_tap': 'اپ ڈیٹ کرنے کے لیے دبائیں', 'update_channel': 'نئے ورژن', 'ask': 'اشتہار کہاں نظر آتے ہیں؟',
                'apps_here': 'آپ کے فون میں ملیں',
                'none_here': 'اس جگہ کی کوئی معلوم ایپ نہیں ملی۔ اوپر کے طریقے سے پھر بھی مدد مل سکتی ہے۔',
                'steps': 'بند کرنے کا طریقہ',
@@ -99,7 +99,7 @@ MORE = {'values': {'back': 'Back', 'version': 'Version %1$s', 'update_check': 'C
             'st_own_apps_samsung': 'سیٹنگز میں "Privacy" کھولیں۔|"Customization Service" کھولیں۔|اپنی پسند کے اشتہار (customised ads) بند کریں۔',
                'st_popup_any': 'سیٹنگز میں ایپس کھولیں۔|"Special access" اور پھر "Display over other apps" کھولیں۔ سام سنگ میں "Appear on top"۔|جس ایپ کو آپ نہیں جانتے اس کے لیے بند کریں۔|اشتہار پھر بھی آئیں تو ان ایپس کے لیے بھی بند کریں جو اشتہار شروع ہونے سے ذرا پہلے انسٹال کی تھیں۔',
                'st_install_any': 'سیٹنگز میں ایپس کھولیں۔|نیچے کی فہرست میں سے ایپ کھولیں۔|"Notifications" کھول کر بند کریں۔|"Install unknown apps" نظر آئے تو اسے بھی بند کریں۔'},
- 'values-hi': {'back': 'वापस', 'version': 'वर्शन %1$s', 'update_check': 'नया वर्शन देखें', 'update_checking': 'देख रहे हैं…', 'update_none': 'आपके पास सबसे नया वर्शन है', 'update_failed': 'पता नहीं चल सका। थोड़ी देर बाद फिर देखें।', 'update_new': 'नया वर्शन %1$s आ गया है', 'update_get': 'अपडेट दबाएँ। ब्राउज़र चेतावनी दे तो Download anyway दबाएँ। डाउनलोड पूरा होने पर फ़ाइल खोलें और एक बार फिर Update दबाएँ।', 'update_do': 'अपडेट करें', 'update_tap': 'अपडेट करने के लिए दबाएँ', 'update_channel': 'नए वर्शन', 'ask': 'विज्ञापन कहाँ दिखते हैं?',
+ 'values-hi': {'back': 'वापस', 'version': 'वर्शन %1$s', 'update_check': 'नया वर्शन देखें', 'update_checking': 'देख रहे हैं…', 'update_none': 'आपके पास सबसे नया वर्शन है', 'update_failed': 'पता नहीं चल सका। थोड़ी देर बाद फिर देखें।', 'update_new': 'नया वर्शन %1$s आ गया है', 'update_get': 'नीचे वाला बटन दबाएँ, फिर फ़ोन पूछे तो अनुमति दें। पहली बार फ़ोन इस ऐप से इंस्टॉल करने की अनुमति भी माँगता है।', 'update_loading': 'डाउनलोड हो रहा है… %1$d%%', 'update_bad': 'डाउनलोड नहीं हो सका। इंटरनेट देखें और फिर से दबाएँ।', 'update_do': 'अपडेट करें', 'update_tap': 'अपडेट करने के लिए दबाएँ', 'update_channel': 'नए वर्शन', 'ask': 'विज्ञापन कहाँ दिखते हैं?',
                'apps_here': 'आपके फ़ोन में मिले',
                'none_here': 'इस जगह का कोई ज्ञात ऐप नहीं मिला। ऊपर के तरीके से फिर भी मदद मिल सकती है।',
                'steps': 'बंद करने का तरीका',
@@ -170,6 +170,8 @@ q = "\n".join(f'        <package android:name="{p}" />' for p in pkgs)
     <!-- Only for the page that says who blocked an adult site. The user allows it in Settings or leaves it. -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Only for updates of this app. Android asks the user every time. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <queries>
         <!-- Apps with an icon, for the "An app is not working?" list. -->
@@ -185,6 +187,7 @@ q = "\n".join(f'        <package android:name="{p}" />' for p in pkgs)
         android:dataExtractionRules="@xml/data_rules"
         android:icon="@mipmap/icon"
         android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network"
         android:supportsRtl="true"
         android:theme="@style/App">
         <activity
@@ -210,6 +213,11 @@ q = "\n".join(f'        <package android:name="{p}" />' for p in pkgs)
         <activity
             android:name=".KeepActivity"
             android:exported="false" />
+        <provider
+            android:name=".UpdateFile"
+            android:authorities="${{applicationId}}.update"
+            android:exported="false"
+            android:grantUriPermissions="true" />
         <!-- Android allows systemExempted for the active VPN app; lint only knows the alarm permissions. -->
         <service
             android:name=".FilterService"

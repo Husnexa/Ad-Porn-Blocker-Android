@@ -28,6 +28,8 @@ class MainActivity : Screen() {
     private val version by lazy { packageManager.getPackageInfo(packageName, 0).versionName ?: "0" }
     private var updateStatus = R.string.update_check
     private var checking = false
+    private var updateButton: TextView? = null
+    private var updateFailed = false
     private var adultMore = false
     /** Between "Stop ads" and the last question of Android. */
     private var starting = false
@@ -51,6 +53,7 @@ class MainActivity : Screen() {
         super.onResume()
         FilterService.onChange = { render() }
         FilterService.forgetUpdate(this)
+        Update.onDownload = { done -> runOnUiThread { downloaded(done) } }
         tick.run()
         if (intent.getBooleanExtra(START, false)) { intent.removeExtra(START); if (!FilterService.running) startFilter() }
         else if (FilterService.wanted(this) && !FilterService.running) FilterService.bringBack(this)
@@ -64,6 +67,7 @@ class MainActivity : Screen() {
 
     override fun onPause() {
         FilterService.onChange = null
+        Update.onDownload = null
         clock.removeCallbacks(tick)
         super.onPause()
     }
@@ -78,8 +82,6 @@ class MainActivity : Screen() {
                 prefs.edit().putLong(CHECKED, System.currentTimeMillis()).apply()
                 R.string.update_none
             } catch (e: Exception) {
-                // Not again every time the app is opened.
-                if (!byUser) prefs.edit().putLong(CHECKED, System.currentTimeMillis()).apply()
                 R.string.update_failed
             }
             runOnUiThread {
@@ -158,14 +160,38 @@ class MainActivity : Screen() {
         setPadding(dp(18), dp(16), dp(18), dp(18))
         layoutParams = wide(16)
         addView(text(getString(R.string.update_new, new.tag.removePrefix("v")), 20f, R.color.on_button, bold = true))
-        addView(text(getString(R.string.update_get), 15f, R.color.on_button, top = 4))
-        addView(text(getString(R.string.update_do), 17f, R.color.button, bold = true, top = 12).apply {
+        addView(text(getString(if (updateFailed) R.string.update_bad else R.string.update_get), 15f, R.color.on_button, top = 4))
+        addView(text(updateWords(), 17f, R.color.button, bold = true, top = 12).apply {
             background = RippleDrawable(ColorStateList.valueOf(0x330A5FE8), box(R.color.on_button, R.color.on_button), null)
             textAlignment = View.TEXT_ALIGNMENT_CENTER
             minHeight = dp(50)
             gravity = Gravity.CENTER
-            setOnClickListener { open(new.file) }
+            setOnClickListener { getUpdate(new) }
+            updateButton = this
         })
+    }
+
+    private fun updateWords() = Update.percent?.let { getString(R.string.update_loading, it) } ?: getString(R.string.update_do)
+
+    /** Downloads inside the app; if the file is already here, straight to Android's question. */
+    private fun getUpdate(new: Update.Release) {
+        if (Update.percent != null) return
+        updateFailed = false
+        if (Update.downloaded(this, new)) install() else { Update.download(this, new); render() }
+    }
+
+    private fun downloaded(done: Boolean?) {
+        if (done == null) { updateButton?.text = updateWords(); return }
+        updateFailed = !done
+        render()
+        if (done) install()
+    }
+
+    private fun install() = try {
+        startActivity(UpdateFile.installer(this))
+    } catch (e: ActivityNotFoundException) {
+        updateFailed = true
+        render()
     }
 
     private fun openKeep() = startActivity(Intent(this, KeepActivity::class.java))
