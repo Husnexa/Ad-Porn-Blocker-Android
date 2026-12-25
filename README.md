@@ -6,10 +6,10 @@ A free app that blocks ads inside many Android apps and games, and known adult (
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/screens-dark.png">
-  <img src="docs/images/screens-light.png" alt="The home screen on three phones: with the Stop ads button, with 46 ad and tracking requests stopped, and in Urdu" width="860">
+  <img src="docs/images/screens-light.png" alt="Three phones: the home screen with 46 ad and tracking requests stopped, the page Blocked by Ad &amp; Porn Blocker over a browser, and the home screen in Urdu" width="860">
 </picture>
 
-*The numbers in these pictures are examples.*
+*The numbers and the site name in these pictures are examples.*
 
 ## Before and after
 
@@ -21,17 +21,21 @@ A drawing with a made-up game and advert, to show the idea.
 
 - **Blocks about 90,000 ad and tracking servers** for all apps on the phone, not only the browser.
 - **Blocks about 965,000 adult sites** from the start. One switch turns this off. Google, Bing and DuckDuckGo hide such results too.
+- **Says who blocked a site**: instead of only the browser's error, you see a page with the reason and what to do if it is a mistake.
 - **Leaves your apps alone**: it never removes or disables an app. If one does not work without its ads, switch the filter off for that app only.
 - **Shows where other ads come from**: lock screen, notifications, pop-ups or the phone maker's own apps, and which setting turns them off.
-- **Speaks English, Urdu and Hindi.**
+- **Speaks English, Urdu and Hindi**, in a light or dark theme.
 
-<img src="docs/images/tour.gif" alt="A look around: the home screen before and after pressing Stop ads, then the pages for blocked sites, for apps that do not work, and for keeping the filter running" width="320">
+<img src="docs/images/tour.gif" alt="A look around: the home screen before and after pressing Stop ads, then the pages for blocked sites, for apps that do not work, for keeping the filter running, and the theme" width="320">
 
 ## Install
 
-1. On your phone, download `AdPornBlocker-0.9.11.apk` from the [releases page](https://github.com/Husnexa/Ad-Porn-Blocker-Android/releases/latest).
+1. On your phone, download `AdPornBlocker-0.9.16.apk` from the [releases page](https://github.com/Husnexa/Ad-Porn-Blocker-Android/releases/latest).
 2. Open it. Android asks to allow installing from your browser or file manager, because the app does not come from the Play Store. Allow it and press **Install**.
 3. Open the app, press **Stop ads**, and press **OK** when Android asks about a VPN connection.
+4. The phone's page **Display over other apps** opens by itself. Switch on Ad & Porn Blocker there, once. It is only used for the page that says who blocked a site; without it you get a short message instead.
+
+If that switch is grey, open **App info** of Ad & Porn Blocker in the phone's settings, press the three dots at the top, and choose **Allow restricted settings**.
 
 Phones by Xiaomi, Oppo, Vivo and others may stop the app in the background. The page **Keep ads stopped** shows the settings that prevent it.
 
@@ -44,7 +48,9 @@ Phones by Xiaomi, Oppo, Vivo and others may stop the app in the background. The 
 - Anyone who uses the phone can switch it off. **It is not a lock for children.**
 - Some bank and video apps refuse to work while any VPN runs. Switch the filter off for them under **An app is not working?**
 
-So far it has been tested on emulators with Android 7, 9, 11, 13 and 15. If something does not work on your phone, please [open an issue](https://github.com/Husnexa/Ad-Porn-Blocker-Android/issues) with the phone model and Android version.
+The page about blocked sites can also appear when an ordinary site contains a piece of an adult site. Press **Close** to go on.
+
+This version was tested on emulators with Android 7 and 15, earlier ones also with Android 9, 11 and 13, and an earlier version was used on one real Xiaomi phone. If something does not work on your phone, please [open an issue](https://github.com/Husnexa/Ad-Porn-Blocker-Android/issues) with the phone model and Android version.
 
 ## How it works, and your privacy
 

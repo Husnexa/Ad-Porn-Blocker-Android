@@ -14,8 +14,8 @@ android {
         applicationId = "pk.husnexa.removephoneads"
         minSdk = 24
         targetSdk = 36
-        versionCode = 22
-        versionName = "0.9.11"
+        versionCode = 27
+        versionName = "0.9.16"
     }
     androidResources { noCompress += "bin" } // read straight from the file, not copied into memory
     dependenciesInfo { includeInApk = false } // a block only Google can read

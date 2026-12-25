@@ -11,6 +11,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
+import android.content.res.Configuration
 import android.net.ConnectivityManager
 import android.net.DnsResolver
 import android.net.LinkProperties
@@ -30,6 +31,7 @@ import android.system.ErrnoException
 import android.system.Os
 import android.system.OsConstants
 import android.system.StructPollfd
+import android.widget.Toast
 import java.io.DataInputStream
 import java.io.FileDescriptor
 import java.io.FileInputStream
@@ -141,6 +143,19 @@ class FilterService : VpnService() {
         main.post { if (!stopping) setOn(true) }
     }
 
+    private val page by lazy { BlockPage(this) }
+    private var said = -MOMENT
+    /** The browser only says that the site cannot be reached, so say who blocked it. */
+    private fun sayBlocked(site: String) = main.post {
+        val now = SystemClock.elapsedRealtime()
+        // A browser asks several times for one page. The line at the bottom needs notifications to be allowed.
+        if (stopping || page.show(site) || now - said < 5000) return@post
+        said = now
+        Toast.makeText(this, inLanguage(this).getString(R.string.blocked_by), Toast.LENGTH_LONG).show()
+    }
+
+    override fun onConfigurationChanged(new: Configuration) { super.onConfigurationChanged(new); page.rebuild() }
+
     /** The filter ended by itself: never keep saying that ads are being stopped. */
     private fun fail() {
         if (stopping) return
@@ -161,6 +176,7 @@ class FilterService : VpnService() {
     override fun onDestroy() {
         getSystemService(ConnectivityManager::class.java).unregisterNetworkCallback(network)
         stopping = true
+        page.hide()
         work.execute { close() }
         work.shutdown()
         pool.shutdownNow()
@@ -252,7 +268,7 @@ class FilterService : VpnService() {
                     continue
                 }
                 val isAdult = lookup.name in adult
-                if (isAdult && choices.adult && !choices.sites.covers(lookup.name)) { send(lookup.refuse(3)); continue }
+                if (isAdult && choices.adult && !choices.sites.covers(lookup.name)) { send(lookup.refuse(3)); sayBlocked(lookup.name); continue }
                 val safe = AdultSites.safeSearch(lookup.name)
                 // A switch decides about these, so the phone asks for them again soon and the switch works at once.
                 val life = if (isAd || isAdult || safe != null) 5 else 60
@@ -370,6 +386,8 @@ class FilterService : VpnService() {
         } catch (e: SecurityException) {
             false
         }
+        /** This app is opened: the page over the browser must not cover it. */
+        fun hidePage() { service?.page?.hide() }
         /** Lookups of ad servers refused since the filter started. */
         val blocked = AtomicInteger()
         /** Set by the visible screen; always called on the main thread. */

@@ -63,7 +63,7 @@
     <string name="filter_what">Your apps keep working. Only known ad and tracking servers are blocked, and adult sites (18+) while the switch below is on.</string>
     <string name="filter_start">Stop ads</string>
     <string name="filter_stop">Turn off</string>
-    <string name="filter_vpn">Android will ask to allow a VPN connection. Press OK. The filter works inside your phone and sends your data nowhere. Only one VPN can run at a time.</string>
+    <string name="filter_vpn">Android will ask to allow a VPN connection. Press OK. Then switch on Ad &amp; Porn Blocker on the page that opens, so that the app can show who blocked a site. The filter works inside your phone and sends your data nowhere. Only one VPN can run at a time.</string>
     <string name="filter_refused">Without this permission ads cannot be stopped.</string>
     <string name="private_dns">\"Private DNS\" is set on your phone, so ads pass by the filter. Open Settings, search for \"Private DNS\" and choose \"Off\" or \"Automatic\".</string>
     <string name="apps_open">An app is not working?</string>
@@ -72,7 +72,10 @@
     <string name="scope">Stops ads inside many apps and games, and many of the ads the phone itself shows. Ads in YouTube, Facebook, Instagram and TikTok usually stay, because they come from the same servers as the videos and posts.</string>
     <string name="vpn_taken">Another VPN app took over, or the VPN was switched off. Only one can run at a time, so ads can show again. Close the other VPN and press \"Stop ads\".</string>
     <string name="adult">Block adult sites (18+)</string>
-    <string name="adult_text">Known sites with porn, and some dating and similar sites, do not open. A browser with its own VPN or secure DNS can still open them. Google, Bing and DuckDuckGo hide such results. Pictures inside other sites and apps can still show. Works while ads are being stopped.</string>
+    <string name="adult_short">Known sites with porn, and some dating and similar sites, do not open.</string>
+    <string name="adult_text">A browser with its own VPN or secure DNS can still open them. Google, Bing and DuckDuckGo hide such results. Pictures inside other sites and apps can still show. Works while ads are being stopped.</string>
+    <string name="more">More</string>
+    <string name="less">Less</string>
     <string name="servers_open">Allow one blocked server</string>
     <string name="servers_title">Blocked ad servers</string>
     <string name="servers_text">If an app stopped working, use it for a moment and come back here. The servers at the top were blocked last. Allow one, close the app and try it again. Android does not tell which app asked for a server.</string>
@@ -101,6 +104,16 @@
     <string name="site_title">Open one site again</string>
     <string name="site_text">Type the name of the site. It opens again, the others stay blocked. The app does not keep a list of the sites you visit.</string>
     <string name="site_allow">Let it open</string>
+    <string name="blocked_title">Blocked by Ad &amp; Porn Blocker</string>
+    <string name="blocked_site">%1$s did not open. Adult sites (18+) are blocked on this phone. Your internet is working.</string>
+    <string name="blocked_mistake">Is this a mistake? Open the app, press \"A site is blocked by mistake?\" and write the name of the site. To open all of them, switch off \"Block adult sites (18+)\".</string>
+    <string name="blocked_close">Close</string>
+    <string name="page_how">Switch on Ad &amp; Porn Blocker here. Only needed once.</string>
+    <string name="theme">Theme</string>
+    <string name="theme_auto">Auto</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="blocked_by">18+ site blocked by Ad &amp; Porn Blocker</string>
     <string name="site_allowed">Sites you let open</string>
     <string name="site_wrong">This is not a site name. Write it like this: example.com</string>
     <string name="site_free">%1$s is not on the 18+ list. The switch does not block it.</string>

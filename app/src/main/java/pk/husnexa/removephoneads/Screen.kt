@@ -25,11 +25,16 @@ import android.widget.ScrollView
 import android.widget.TextView
 import java.util.Locale
 
-/** This context in the language chosen inside the app. */
+/** This context in the language and the theme chosen inside the app. */
 fun inLanguage(base: Context): Context {
-    val lang = base.getSharedPreferences("prefs", Context.MODE_PRIVATE).getString("lang", null) ?: return base
+    val chosen = base.getSharedPreferences("prefs", Context.MODE_PRIVATE)
+    val lang = chosen.getString("lang", null)
+    val theme = chosen.getString("theme", null)
+    if (lang == null && theme == null) return base
     val config = Configuration(base.resources.configuration)
-    config.setLocale(Locale.forLanguageTag(lang))
+    if (lang != null) config.setLocale(Locale.forLanguageTag(lang))
+    if (theme != null) config.uiMode = config.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv() or
+        if (theme == "dark") Configuration.UI_MODE_NIGHT_YES else Configuration.UI_MODE_NIGHT_NO
     return base.createConfigurationContext(config)
 }
 
@@ -62,6 +67,7 @@ abstract class Screen : Activity() {
     // Scans again on every return, so the list is right after the user changed something in Settings.
     override fun onResume() {
         super.onResume()
+        FilterService.hidePage()
         render()
     }
 
@@ -171,6 +177,7 @@ abstract class Screen : Activity() {
         textSize = size
         setTextColor(getColor(color))
         if (bold) typeface = Typeface.DEFAULT_BOLD
+        if (Build.VERSION.SDK_INT >= 28 && bold && size >= 19f) isAccessibilityHeading = true
         textAlignment = View.TEXT_ALIGNMENT_VIEW_START
         layoutParams = wide(top)
     }

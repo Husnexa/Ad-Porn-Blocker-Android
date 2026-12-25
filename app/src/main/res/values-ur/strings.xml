@@ -61,7 +61,7 @@
     <string name="filter_what">آپ کی ایپس چلتی رہیں گی۔ صرف اشتہار اور نگرانی والے معلوم سرور روکے جاتے ہیں، اور نیچے والا بٹن چالو ہو تو بالغوں کی سائٹس (18+) بھی۔</string>
     <string name="filter_start">اشتہار روکیں</string>
     <string name="filter_stop">بند کریں</string>
-    <string name="filter_vpn">اینڈرائیڈ VPN کی اجازت مانگے گا۔ OK دبائیں۔ یہ فلٹر آپ کے فون کے اندر چلتا ہے اور آپ کی معلومات کہیں نہیں بھیجتا۔ ایک وقت میں ایک ہی VPN چل سکتا ہے۔</string>
+    <string name="filter_vpn">اینڈرائیڈ VPN کی اجازت مانگے گا۔ OK دبائیں۔ پھر جو صفحہ کھلے اس میں Ad &amp; Porn Blocker چالو کریں، تاکہ ایپ بتا سکے کہ سائٹ کس نے بلاک کی۔ یہ فلٹر آپ کے فون کے اندر چلتا ہے اور آپ کی معلومات کہیں نہیں بھیجتا۔ ایک وقت میں ایک ہی VPN چل سکتا ہے۔</string>
     <string name="filter_refused">اس اجازت کے بغیر اشتہار نہیں رک سکتے۔</string>
     <string name="private_dns">آپ کے فون میں \"Private DNS\" لگا ہوا ہے، اس لیے اشتہار فلٹر سے بچ کر نکل جاتے ہیں۔ سیٹنگز میں \"Private DNS\" تلاش کریں اور \"Off\" یا \"Automatic\" چنیں۔</string>
     <string name="apps_open">کوئی ایپ نہیں چل رہی؟</string>
@@ -70,7 +70,10 @@
     <string name="scope">بہت سی ایپس اور گیمز کے اندر کے اشتہار روکتی ہے، اور فون کے اپنے بہت سے اشتہار بھی۔ یوٹیوب، فیس بک، انسٹاگرام اور ٹک ٹاک کے اشتہار عام طور پر رہتے ہیں، کیونکہ وہ انہی سرورز سے آتے ہیں جہاں سے ویڈیوز اور پوسٹس آتی ہیں۔</string>
     <string name="vpn_taken">کسی اور VPN ایپ نے جگہ لے لی، یا VPN بند کر دیا گیا۔ ایک وقت میں ایک ہی چل سکتا ہے، اس لیے اشتہار دوبارہ آ سکتے ہیں۔ دوسرا VPN بند کریں اور \"اشتہار روکیں\" دبائیں۔</string>
     <string name="adult">بالغوں کی سائٹس بلاک کریں (18+)</string>
-    <string name="adult_text">فحاشی والی معروف سائٹس، اور کچھ ڈیٹنگ جیسی سائٹس، نہیں کھلتیں۔ جس براؤزر کا اپنا VPN یا Secure DNS ہو وہ انہیں پھر بھی کھول سکتا ہے۔ گوگل، بنگ اور DuckDuckGo ایسے نتائج چھپا دیتے ہیں۔ دوسری سائٹس اور ایپس کے اندر کی تصویریں پھر بھی نظر آ سکتی ہیں۔ یہ تب کام کرتا ہے جب اشتہار روکنا چالو ہو۔</string>
+    <string name="adult_short">فحاشی والی معروف سائٹس، اور کچھ ڈیٹنگ جیسی سائٹس، نہیں کھلتیں۔</string>
+    <string name="adult_text">جس براؤزر کا اپنا VPN یا Secure DNS ہو وہ انہیں پھر بھی کھول سکتا ہے۔ گوگل، بنگ اور DuckDuckGo ایسے نتائج چھپا دیتے ہیں۔ دوسری سائٹس اور ایپس کے اندر کی تصویریں پھر بھی نظر آ سکتی ہیں۔ یہ تب کام کرتا ہے جب اشتہار روکنا چالو ہو۔</string>
+    <string name="more">مزید</string>
+    <string name="less">کم دکھائیں</string>
     <string name="servers_open">رکے ہوئے کسی ایک سرور کو اجازت دیں</string>
     <string name="servers_title">اشتہار کے رکے ہوئے سرور</string>
     <string name="servers_text">اگر کوئی ایپ چلنا بند ہو گئی ہے تو اسے تھوڑی دیر چلائیں اور پھر یہاں آئیں۔ جو سرور سب سے اوپر ہیں وہ ابھی رکے ہیں۔ کسی ایک کو اجازت دیں، ایپ بند کریں اور دوبارہ چلا کر دیکھیں۔ اینڈرائیڈ یہ نہیں بتاتا کہ سرور کس ایپ نے مانگا تھا۔</string>
@@ -99,6 +102,16 @@
     <string name="site_title">ایک سائٹ دوبارہ کھولیں</string>
     <string name="site_text">سائٹ کا نام لکھیں۔ وہ دوبارہ کھلے گی، باقی بلاک رہیں گی۔ آپ کون سی سائٹس دیکھتے ہیں، ایپ اس کی فہرست نہیں رکھتی۔</string>
     <string name="site_allow">کھلنے دیں</string>
+    <string name="blocked_title">‏Ad &amp; Porn Blocker نے یہ سائٹ بلاک کی ہے</string>
+    <string name="blocked_site">%1$s نہیں کھلی۔ اس فون پر بالغوں کی سائٹس (18+) بلاک ہیں۔ آپ کا انٹرنیٹ ٹھیک چل رہا ہے۔</string>
+    <string name="blocked_mistake">کیا یہ غلطی ہے؟ ایپ کھولیں، \"کوئی سائٹ غلطی سے بلاک ہے؟\" دبائیں اور سائٹ کا نام لکھیں۔ ایسی سب سائٹس کھولنے کے لیے \"بالغوں کی سائٹس بلاک کریں (18+)\" بند کر دیں۔</string>
+    <string name="blocked_close">بند کریں</string>
+    <string name="page_how">یہاں Ad &amp; Porn Blocker چالو کریں۔ صرف ایک بار۔</string>
+    <string name="theme">تھیم</string>
+    <string name="theme_auto">خودکار</string>
+    <string name="theme_light">لائٹ</string>
+    <string name="theme_dark">ڈارک</string>
+    <string name="blocked_by">‏Ad &amp; Porn Blocker نے 18+ سائٹ روک دی</string>
     <string name="site_allowed">جن سائٹس کو آپ نے اجازت دی</string>
     <string name="site_wrong">یہ سائٹ کا نام نہیں۔ ایسے لکھیں: example.com</string>
     <string name="site_free">%1$s بالغوں والی فہرست میں نہیں ہے۔ یہ سوئچ اسے بلاک نہیں کرتا۔</string>

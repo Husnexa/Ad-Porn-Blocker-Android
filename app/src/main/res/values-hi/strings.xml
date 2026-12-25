@@ -61,7 +61,7 @@
     <string name="filter_what">आपके ऐप चलते रहेंगे। सिर्फ़ विज्ञापन और निगरानी वाले जाने-पहचाने सर्वर रोके जाते हैं, और नीचे वाला बटन चालू हो तो वयस्क साइटें (18+) भी।</string>
     <string name="filter_start">विज्ञापन रोकें</string>
     <string name="filter_stop">बंद करें</string>
-    <string name="filter_vpn">Android VPN की अनुमति माँगेगा। OK दबाएँ। यह फ़िल्टर आपके फ़ोन के अंदर चलता है और आपकी जानकारी कहीं नहीं भेजता। एक समय में एक ही VPN चल सकता है।</string>
+    <string name="filter_vpn">Android VPN की अनुमति माँगेगा। OK दबाएँ। फिर जो पेज खुले उसमें Ad &amp; Porn Blocker चालू करें, ताकि ऐप बता सके कि साइट किसने ब्लॉक की। यह फ़िल्टर आपके फ़ोन के अंदर चलता है और आपकी जानकारी कहीं नहीं भेजता। एक समय में एक ही VPN चल सकता है।</string>
     <string name="filter_refused">इस अनुमति के बिना विज्ञापन नहीं रुक सकते।</string>
     <string name="private_dns">आपके फ़ोन में \"Private DNS\" लगा है, इसलिए विज्ञापन फ़िल्टर से बचकर निकल जाते हैं। सेटिंग्स में \"Private DNS\" खोजें और \"Off\" या \"Automatic\" चुनें।</string>
     <string name="apps_open">कोई ऐप नहीं चल रहा?</string>
@@ -70,7 +70,10 @@
     <string name="scope">बहुत से ऐप और गेम के अंदर के विज्ञापन रोकता है, और फ़ोन के अपने बहुत से विज्ञापन भी। YouTube, Facebook, Instagram और TikTok के विज्ञापन आम तौर पर रहते हैं, क्योंकि वे उन्हीं सर्वर से आते हैं जहाँ से वीडियो और पोस्ट आते हैं।</string>
     <string name="vpn_taken">किसी और VPN ऐप ने जगह ले ली, या VPN बंद कर दिया गया। एक समय में एक ही चल सकता है, इसलिए विज्ञापन फिर आ सकते हैं। दूसरा VPN बंद करें और \"विज्ञापन रोकें\" दबाएँ।</string>
     <string name="adult">वयस्क साइटें ब्लॉक करें (18+)</string>
-    <string name="adult_text">अश्लीलता वाली जानी-पहचानी साइटें, और कुछ डेटिंग जैसी साइटें, नहीं खुलतीं। जिस ब्राउज़र का अपना VPN या Secure DNS हो वह उन्हें फिर भी खोल सकता है। Google, Bing और DuckDuckGo ऐसे नतीजे छिपा देते हैं। दूसरी साइटों और ऐप के अंदर की तस्वीरें फिर भी दिख सकती हैं। यह तब काम करता है जब विज्ञापन रोकना चालू हो।</string>
+    <string name="adult_short">अश्लीलता वाली जानी-पहचानी साइटें, और कुछ डेटिंग जैसी साइटें, नहीं खुलतीं।</string>
+    <string name="adult_text">जिस ब्राउज़र का अपना VPN या Secure DNS हो वह उन्हें फिर भी खोल सकता है। Google, Bing और DuckDuckGo ऐसे नतीजे छिपा देते हैं। दूसरी साइटों और ऐप के अंदर की तस्वीरें फिर भी दिख सकती हैं। यह तब काम करता है जब विज्ञापन रोकना चालू हो।</string>
+    <string name="more">और पढ़ें</string>
+    <string name="less">कम दिखाएँ</string>
     <string name="servers_open">रुके हुए किसी एक सर्वर को अनुमति दें</string>
     <string name="servers_title">विज्ञापन के रुके हुए सर्वर</string>
     <string name="servers_text">अगर कोई ऐप चलना बंद हो गया है तो उसे थोड़ी देर चलाएँ और फिर यहाँ आएँ। जो सर्वर सबसे ऊपर हैं वे अभी रुके हैं। किसी एक को अनुमति दें, ऐप बंद करें और दोबारा चलाकर देखें। Android यह नहीं बताता कि सर्वर किस ऐप ने माँगा था।</string>
@@ -99,6 +102,16 @@
     <string name="site_title">एक साइट फिर से खोलें</string>
     <string name="site_text">साइट का नाम लिखें। वह फिर से खुलेगी, बाकी ब्लॉक रहेंगी। आप कौन सी साइटें देखते हैं, ऐप इसकी सूची नहीं रखता।</string>
     <string name="site_allow">खुलने दें</string>
+    <string name="blocked_title">Ad &amp; Porn Blocker ने यह साइट ब्लॉक की है</string>
+    <string name="blocked_site">%1$s नहीं खुली। इस फ़ोन पर वयस्क साइटें (18+) ब्लॉक हैं। आपका इंटरनेट ठीक चल रहा है।</string>
+    <string name="blocked_mistake">क्या यह गलती है? ऐप खोलें, \"कोई साइट ग़लती से ब्लॉक है?\" दबाएँ और साइट का नाम लिखें। ऐसी सभी साइटें खोलने के लिए \"वयस्क साइटें ब्लॉक करें (18+)\" बंद कर दें।</string>
+    <string name="blocked_close">बंद करें</string>
+    <string name="page_how">यहाँ Ad &amp; Porn Blocker चालू करें। सिर्फ़ एक बार।</string>
+    <string name="theme">थीम</string>
+    <string name="theme_auto">ऑटो</string>
+    <string name="theme_light">लाइट</string>
+    <string name="theme_dark">डार्क</string>
+    <string name="blocked_by">Ad &amp; Porn Blocker ने 18+ साइट रोक दी</string>
     <string name="site_allowed">जिन साइटों को आपने अनुमति दी</string>
     <string name="site_wrong">यह साइट का नाम नहीं है। ऐसे लिखें: example.com</string>
     <string name="site_free">%1$s वयस्क सूची में नहीं है। यह स्विच उसे ब्लॉक नहीं करता।</string>
