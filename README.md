@@ -81,7 +81,7 @@ Questions, problems or ideas: email **[support@husnexa.pk](mailto:support@husnex
 
 Website: **[husnexa.pk/apps/ad-porn-blocker-android](https://husnexa.pk/apps/ad-porn-blocker-android/)**
 
-## Licence
+## License
 
 [MIT](LICENSE). The block lists come from other projects, see [THIRD-PARTY.md](THIRD-PARTY.md).
 
